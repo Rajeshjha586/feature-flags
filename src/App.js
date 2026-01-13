@@ -1,23 +1,44 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import { Card, CardHeader, CardTitle } from "./components/Card/Card";
+import { useFeatureFlags } from "./contexts/FeatureFlags";
 
 function App() {
+  const { features } = useFeatureFlags();
+  console.log(features);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <div className="grid">
+        <Card>
+          <CardHeader>
+            <CardTitle>Product Management</CardTitle>
+          </CardHeader>
+        </Card>
+
+        {features.isAdvancedAnalytics && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Advanced Analytics</CardTitle>
+            </CardHeader>
+          </Card>
+        )}
+
+        {features.isExperimentalFeature && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Experimental Feature</CardTitle>
+            </CardHeader>
+          </Card>
+        )}
+
+        {features.isMultipleAllowances && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Multiple Allowances</CardTitle>
+            </CardHeader>
+          </Card>
+        )}
+      </div>
     </div>
   );
 }
